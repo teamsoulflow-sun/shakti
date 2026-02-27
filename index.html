@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f0ea" />
+    <title>SoulGrow Skill Clarity Diagnostic</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand-mark">SoulGrow</div>
+        <div class="brand-sub">Skill Clarity Diagnostic</div>
+      </header>
+
+      <section id="stage-landing" class="stage active">
+        <h1>Find Your Skill Stack</h1>
+        <p class="lead">
+          A 6-8 minute diagnostic to identify your top 3 SoulGrow skill zones and clear next
+          actions.
+        </p>
+        <button class="btn btn-primary" data-next="stage-basics">Start Diagnostic</button>
+      </section>
+
+      <section id="stage-basics" class="stage">
+        <h2>Basics</h2>
+        <label>Name
+          <input id="name" type="text" maxlength="40" placeholder="Your name" required />
+        </label>
+        <label>Age band
+          <select id="ageBand" required>
+            <option value="">Select</option>
+            <option>Under 18</option>
+            <option>18-24</option>
+            <option>25-34</option>
+            <option>35-44</option>
+            <option>45-54</option>
+            <option>55+</option>
+          </select>
+        </label>
+        <label>Current role
+          <input id="role" type="text" maxlength="80" placeholder="Founder, coach, freelancer..." required />
+        </label>
+        <label>16P type (optional)
+          <input id="mbti" type="text" maxlength="8" placeholder="INTJ, ENFP..." />
+        </label>
+        <div class="actions">
+          <button class="btn btn-secondary" data-back="stage-landing">Back</button>
+          <button id="to-assessment" class="btn btn-primary">Continue</button>
+        </div>
+      </section>
+
+      <section id="stage-assessment" class="stage">
+        <h2>Assessment</h2>
+
+        <div class="panel">
+          <h3>Section A: Evidence</h3>
+          <label>
+            Tell us about 2 recent moments where you felt most effective.
+            <textarea id="evidence" rows="4" maxlength="1200" placeholder="What happened, what did you do, what outcome did you create?"></textarea>
+          </label>
+        </div>
+
+        <div class="panel">
+          <h3>Section B: Ratings (1-5)</h3>
+          <p class="helper">Rate how true each statement is for you right now.</p>
+          <div id="slider-container"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Section C: Constraints + Goals</h3>
+          <label>
+            What constraints are currently blocking your growth?
+            <textarea id="constraints" rows="3" maxlength="600" placeholder="Time, money, confidence, consistency... "></textarea>
+          </label>
+          <label>
+            What do you want to achieve in the next 90 days?
+            <textarea id="goals" rows="3" maxlength="600" placeholder="Revenue goals, visibility, offerings, community impact..."></textarea>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-secondary" data-back="stage-basics">Back</button>
+          <button id="generate" class="btn btn-primary">Generate Results</button>
+        </div>
+      </section>
+
+      <section id="stage-results" class="stage">
+        <h2>Your Diagnostic</h2>
+        <div id="result-card" class="result-card"></div>
+        <div class="actions wrap">
+          <button id="copy-summary" class="btn btn-secondary">Copy Summary</button>
+          <button id="download-card" class="btn btn-secondary">Download Result Card</button>
+          <a id="whatsapp-share" class="btn btn-primary" href="#" target="_blank" rel="noopener">Post to WhatsApp Group</a>
+        </div>
+        <div class="actions">
+          <button class="btn btn-secondary" data-back="stage-assessment">Edit Answers</button>
+          <button id="restart" class="btn btn-primary">Start New</button>
+        </div>
+      </section>
+    </main>
+
+    <canvas id="share-canvas" width="1080" height="1080" hidden></canvas>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

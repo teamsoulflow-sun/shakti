@@ -1,0 +1,9 @@
+{
+  "name": "SoulGrow Skill Clarity Diagnostic",
+  "short_name": "SoulGrow",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f0ea",
+  "theme_color": "#f3f0ea",
+  "icons": []
+}
