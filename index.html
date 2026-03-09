@@ -1,109 +1,680 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f3f0ea" />
-    <title>SoulGrow Skill Clarity Diagnostic</title>
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="stylesheet" href="/styles.css" />
-  </head>
-  <body>
-    <main class="app-shell">
-      <header class="topbar">
-        <div class="brand-mark">SoulGrow</div>
-        <div class="brand-sub">Skill Clarity Diagnostic</div>
-      </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navaratri Art Sadhana</title>
+  <style>
+    :root {
+      --bg: #f6efdf;
+      --bg-soft: #fbf6ea;
+      --card: rgba(255, 252, 244, 0.88);
+      --ink: #33271f;
+      --muted: #6b5647;
+      --gold: #b68a3f;
+      --gold-deep: #8f672c;
+      --rust: #a15e3b;
+      --line: rgba(109, 83, 54, 0.2);
+      --shadow: 0 10px 32px rgba(76, 53, 28, 0.12);
+      --radius: 18px;
+      --radius-lg: 26px;
+    }
 
-      <section id="stage-landing" class="stage active">
-        <h1>Find Your Skill Stack</h1>
-        <p class="lead">
-          A 6-8 minute diagnostic to identify your top 3 SoulGrow skill zones and clear next
-          actions.
-        </p>
-        <button class="btn btn-primary" data-next="stage-basics">Start Diagnostic</button>
-      </section>
+    * { box-sizing: border-box; }
 
-      <section id="stage-basics" class="stage">
-        <h2>Basics</h2>
-        <label>Name
-          <input id="name" type="text" maxlength="40" placeholder="Your name" required />
-        </label>
-        <label>Age band
-          <select id="ageBand" required>
-            <option value="">Select</option>
-            <option>Under 18</option>
-            <option>18-24</option>
-            <option>25-34</option>
-            <option>35-44</option>
-            <option>45-54</option>
-            <option>55+</option>
-          </select>
-        </label>
-        <label>Current role
-          <input id="role" type="text" maxlength="80" placeholder="Founder, coach, freelancer..." required />
-        </label>
-        <label>16P type (optional)
-          <input id="mbti" type="text" maxlength="8" placeholder="INTJ, ENFP..." />
-        </label>
-        <div class="actions">
-          <button class="btn btn-secondary" data-back="stage-landing">Back</button>
-          <button id="to-assessment" class="btn btn-primary">Continue</button>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Avenir Next", "Segoe UI", "Trebuchet MS", sans-serif;
+      line-height: 1.55;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(182, 138, 63, 0.1), transparent 35%),
+        radial-gradient(circle at 88% 18%, rgba(161, 94, 59, 0.09), transparent 36%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.05) 0px,
+          rgba(255, 255, 255, 0.05) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        var(--bg);
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0 0 0.6rem;
+      line-height: 1.2;
+      font-family: "Georgia", "Times New Roman", serif;
+      letter-spacing: 0.01em;
+      color: #2f241d;
+    }
+
+    p { margin: 0 0 1rem; }
+    .muted { color: var(--muted); }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 4.4rem 0;
+      scroll-margin-top: 80px;
+    }
+
+    .ornamental-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin: 1rem 0 1.35rem;
+      color: var(--gold-deep);
+      opacity: 0.9;
+      font-size: 1.05rem;
+    }
+
+    .ornamental-divider::before,
+    .ornamental-divider::after {
+      content: "";
+      width: 60px;
+      max-width: 20vw;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .hero-wrap {
+      padding-top: 5.5rem;
+      padding-bottom: 4rem;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, rgba(255, 250, 240, 0.9), rgba(244, 231, 209, 0.72));
+      border: 1px solid rgba(182, 138, 63, 0.18);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      display: grid;
+      gap: 1.4rem;
+      padding: 1.35rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      border: 1px solid rgba(143, 103, 44, 0.25);
+      padding: 0.32rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(255, 248, 233, 0.85);
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      margin-bottom: 0.4rem;
+    }
+
+    .hook {
+      font-size: clamp(1.08rem, 2.8vw, 1.44rem);
+      color: #3d2a22;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .hero-copy p {
+      max-width: 62ch;
+    }
+
+    .info-line {
+      font-weight: 600;
+      color: #513a2d;
+      margin: 1rem 0 0.75rem;
+      font-size: 0.98rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 700;
+      padding: 0.78rem 1.2rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+      cursor: pointer;
+      font-size: 0.96rem;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #c89a4f, #b07e37);
+      color: #fffdf7;
+      box-shadow: 0 8px 18px rgba(145, 103, 41, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(145, 103, 41, 0.35);
+      background: linear-gradient(135deg, #d2a657, #b7843a);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 252, 246, 0.86);
+      color: #4c372b;
+      border-color: rgba(143, 103, 44, 0.3);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 248, 235, 0.96);
+      box-shadow: 0 7px 16px rgba(88, 62, 34, 0.14);
+    }
+
+    .small-note {
+      margin-top: 0.8rem;
+      color: #6e5443;
+      font-size: 0.92rem;
+    }
+
+    .poster {
+      border-radius: var(--radius);
+      border: 1px solid rgba(143, 103, 44, 0.28);
+      background:
+        linear-gradient(150deg, rgba(255, 250, 240, 0.86), rgba(242, 227, 198, 0.76)),
+        radial-gradient(circle at 75% 25%, rgba(182, 138, 63, 0.2), transparent 45%);
+      min-height: 290px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 1.2rem;
+      color: #5e4435;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .poster .lotus {
+      font-size: 2rem;
+      color: var(--gold-deep);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .poster strong {
+      display: block;
+      font-family: "Georgia", serif;
+      font-size: 1.08rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .soft-card,
+    .grid-card,
+    .feature,
+    .guide-card,
+    .flow-step {
+      background: var(--card);
+      border: 1px solid rgba(116, 87, 60, 0.14);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 20px rgba(84, 58, 32, 0.08);
+    }
+
+    .soft-card {
+      padding: 1.35rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 3.4vw, 2.2rem);
+      text-align: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-intro {
+      text-align: center;
+      color: var(--muted);
+      max-width: 74ch;
+      margin: 0.25rem auto 2rem;
+    }
+
+    .grid-3, .grid-2, .grid-4 {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .grid-card {
+      padding: 1.2rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .grid-card:hover, .feature:hover, .guide-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 24px rgba(79, 53, 25, 0.14);
+    }
+
+    .grid-card h3, .feature h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.45rem;
+      color: #3b2a21;
+    }
+
+    .feature {
+      padding: 1.05rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0.95rem;
+      margin-top: 1.2rem;
+    }
+
+    .flow-step {
+      padding: 1rem;
+      position: relative;
+    }
+
+    .flow-step .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      margin-bottom: 0.55rem;
+      background: linear-gradient(140deg, #c89a4f, #9f7334);
+      color: #fff9ef;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .list-wrap {
+      background: var(--card);
+      border: 1px solid rgba(116, 87, 60, 0.14);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.25rem;
+      box-shadow: 0 6px 20px rgba(84, 58, 32, 0.08);
+    }
+
+    ul.clean-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .clean-list li {
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .clean-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold-deep);
+      font-size: 0.9rem;
+    }
+
+    .guide-card {
+      padding: 1.2rem;
+    }
+
+    .guide-card h3 {
+      margin-bottom: 0.45rem;
+      font-size: 1.2rem;
+    }
+
+    .joint-line {
+      text-align: center;
+      max-width: 70ch;
+      margin: 1.2rem auto 0;
+      color: #523f33;
+      font-style: italic;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .testimonial-card {
+      background: var(--card);
+      border: 1px solid rgba(116, 87, 60, 0.14);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 20px rgba(84, 58, 32, 0.08);
+      padding: 1.1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 24px rgba(79, 53, 25, 0.14);
+    }
+
+    .testimonial-card p {
+      margin: 0;
+      color: #48372c;
+      font-size: 0.96rem;
+    }
+
+    .testimonial-name {
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+      color: #6e5443;
+      font-weight: 700;
+    }
+
+    .final-cta {
+      text-align: center;
+      background:
+        linear-gradient(160deg, rgba(255, 250, 240, 0.94), rgba(244, 232, 209, 0.8));
+      border: 1px solid rgba(143, 103, 44, 0.2);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 2rem 1rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(109, 83, 54, 0.16);
+      margin-top: 3rem;
+      padding: 1.4rem 0 2rem;
+      text-align: center;
+      color: #6a5648;
+      font-size: 0.9rem;
+    }
+
+    .mobile-sticky {
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      z-index: 40;
+      background: rgba(253, 246, 234, 0.95);
+      border-bottom: 1px solid rgba(143, 103, 44, 0.22);
+      padding: 0.5rem 0.8rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .mobile-sticky .btn {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 0.92rem;
+    }
+
+    @media (min-width: 720px) {
+      .hero-inner { padding: 2rem; }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .testimonials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .flow-step { min-height: 210px; }
+      .flow-step::after {
+        content: "";
+        position: absolute;
+        right: -0.52rem;
+        top: 50%;
+        width: 0.95rem;
+        height: 1px;
+        background: linear-gradient(to right, rgba(182,138,63,0.45), transparent);
+      }
+      .flow-step:last-child::after { display: none; }
+    }
+
+    @media (min-width: 920px) {
+      .hero-inner {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 1.8rem;
+        align-items: center;
+      }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .testimonials-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .mobile-sticky { display: none; }
+      .hero-wrap { padding-top: 3.4rem; }
+    }
+
+    @media (max-width: 919px) {
+      .hero-wrap { padding-top: 5.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-sticky">
+    <a href="https://exly.live/eoaOC2" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Reserve Your Spot</a>
+  </div>
+
+  <main>
+    <section class="hero-wrap">
+      <div class="container hero">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <span class="eyebrow">Live Sacred Workshop</span>
+            <h1>Navaratri Art Sadhana</h1>
+            <p class="hook">Don’t just worship Shakti. Embody her.</p>
+            <p>A 3-day live sacred art journey to draw Durga Devi, learn Navadurga through visual storytelling, and awaken courage, intuition, and feminine power.</p>
+            <p class="info-line">March 19–21 • Thursday–Saturday • 9:00 PM – 10:30 PM • Live Only • ₹111</p>
+            <p class="muted">A beautiful online experience of sacred storytelling, symbolism, sketchnoting, and devotional art.</p>
+            <div class="btn-row">
+              <a href="https://exly.live/eoaOC2" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Reserve Your Spot</a>
+              <a href="#experience" class="btn btn-secondary" data-scroll>See What You’ll Experience</a>
+            </div>
+            <p class="small-note">Limited live spots. No recordings.</p>
+          </div>
+          <div class="poster" aria-label="Durga Workshop Poster placeholder">
+            <div>
+              <span class="lotus">✾</span>
+              <strong>Durga Workshop Poster</strong>
+              <p class="muted">Hero artwork placeholder area for your workshop image</p>
+            </div>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="stage-assessment" class="stage">
-        <h2>Assessment</h2>
-
-        <div class="panel">
-          <h3>Section A: Evidence</h3>
-          <label>
-            Tell us about 2 recent moments where you felt most effective.
-            <textarea id="evidence" rows="4" maxlength="1200" placeholder="What happened, what did you do, what outcome did you create?"></textarea>
-          </label>
+    <section id="what-this-is">
+      <div class="container">
+        <h2 class="section-title">This Is Not Just an Art Workshop</h2>
+        <div class="ornamental-divider">Lotus</div>
+        <div class="soft-card">
+          <p><strong>This is a creative sadhana.</strong></p>
+          <p>In this special Navaratri experience, we combine sacred storytelling, visual notetaking, symbolism, and guided art to help you experience Durga in a more personal, meaningful, and creative way.</p>
+          <p>You will not only learn about the Goddess. You will draw, reflect, and engage with her symbols through your own hands.</p>
+          <p class="muted"><strong>No prior drawing experience is required.</strong> Just curiosity, devotion, and a pen.</p>
         </div>
+      </div>
+    </section>
 
-        <div class="panel">
-          <h3>Section B: Ratings (1-5)</h3>
-          <p class="helper">Rate how true each statement is for you right now.</p>
-          <div id="slider-container"></div>
+    <section id="experience">
+      <div class="container">
+        <h2 class="section-title">What You’ll Experience</h2>
+        <div class="ornamental-divider">✦</div>
+        <div class="grid-3">
+          <article class="grid-card">
+            <h3>Draw Durga Devi</h3>
+            <p>Create a beautiful Durga Devi ink artwork, full head-to-toe, in a guided and beginner-friendly way.</p>
+          </article>
+          <article class="grid-card">
+            <h3>Learn Through Visual Storytelling</h3>
+            <p>Understand the 9 forms of Navadurga through sketchnotes, symbolism, stories, and memorable visual learning.</p>
+          </article>
+          <article class="grid-card">
+            <h3>3 Live Classes of Empowerment</h3>
+            <p>Experience three evenings of devotion, creation, reflection, and feminine power in a live shared space.</p>
+          </article>
         </div>
+      </div>
+    </section>
 
-        <div class="panel">
-          <h3>Section C: Constraints + Goals</h3>
-          <label>
-            What constraints are currently blocking your growth?
-            <textarea id="constraints" rows="3" maxlength="600" placeholder="Time, money, confidence, consistency... "></textarea>
-          </label>
-          <label>
-            What do you want to achieve in the next 90 days?
-            <textarea id="goals" rows="3" maxlength="600" placeholder="Revenue goals, visibility, offerings, community impact..."></textarea>
-          </label>
+    <section id="special">
+      <div class="container">
+        <h2 class="section-title">Why This Workshop Feels Different</h2>
+        <div class="ornamental-divider">✾</div>
+        <div class="grid-4">
+          <article class="feature">
+            <h3>Sacred Art Sadhana</h3>
+            <p>This is not only about drawing. It is about turning art into a meaningful spiritual practice.</p>
+          </article>
+          <article class="feature">
+            <h3>Transformational, Yet Concrete</h3>
+            <p>You leave with both a beautiful completed artwork and a felt inner shift.</p>
+          </article>
+          <article class="feature">
+            <h3>Embody the Goddess Within</h3>
+            <p>Through Durga’s symbols and stories, reconnect with courage, grace, intuition, and inner Shakti.</p>
+          </article>
+          <article class="feature">
+            <h3>Learn Navadurga Visually</h3>
+            <p>A simple and memorable way to understand the forms of Durga through visual notetaking and symbolism.</p>
+          </article>
         </div>
+      </div>
+    </section>
 
-        <div class="actions">
-          <button class="btn btn-secondary" data-back="stage-basics">Back</button>
-          <button id="generate" class="btn btn-primary">Generate Results</button>
+    <section id="flow">
+      <div class="container">
+        <h2 class="section-title">How the Experience Unfolds</h2>
+        <p class="section-intro">The workshop follows a simple sacred rhythm that makes the experience immersive, grounded, and meaningful.</p>
+        <div class="timeline">
+          <article class="flow-step">
+            <span class="num">1</span>
+            <h3>Invocation</h3>
+            <p>Prepare the space and enter the practice with awareness.</p>
+          </article>
+          <article class="flow-step">
+            <span class="num">2</span>
+            <h3>Five Senses Activation</h3>
+            <p>Use sight, sound, smell, taste, and touch to become fully present.</p>
+          </article>
+          <article class="flow-step">
+            <span class="num">3</span>
+            <h3>Sankalpa</h3>
+            <p>Set a clear inner intention before beginning.</p>
+          </article>
+          <article class="flow-step">
+            <span class="num">4</span>
+            <h3>Art Sadhana</h3>
+            <p>Draw, learn, observe, and create with devotion and focus.</p>
+          </article>
+          <article class="flow-step">
+            <span class="num">5</span>
+            <h3>Reflection &amp; Culmination</h3>
+            <p>Complete the artwork, reflect on the symbolism, and integrate the experience.</p>
+          </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="stage-results" class="stage">
-        <h2>Your Diagnostic</h2>
-        <div id="result-card" class="result-card"></div>
-        <div class="actions wrap">
-          <button id="copy-summary" class="btn btn-secondary">Copy Summary</button>
-          <button id="download-card" class="btn btn-secondary">Download Result Card</button>
-          <a id="whatsapp-share" class="btn btn-primary" href="#" target="_blank" rel="noopener">Post to WhatsApp Group</a>
+    <section id="who-for">
+      <div class="container">
+        <h2 class="section-title">Who This Is For</h2>
+        <p class="section-intro">This workshop is especially beautiful for you if you resonate with any of these:</p>
+        <div class="list-wrap">
+          <ul class="clean-list">
+            <li>Women interested in spirituality and self-growth</li>
+            <li>Beginners in drawing</li>
+            <li>Creative learners and visual thinkers</li>
+            <li>Mythology and symbolism lovers</li>
+            <li>Journaling and sketchnoting practitioners</li>
+            <li>Anyone longing for a meaningful Navaratri experience</li>
+          </ul>
+          <p style="margin-top:1rem;"><strong>No prior drawing experience is required.</strong></p>
         </div>
-        <div class="actions">
-          <button class="btn btn-secondary" data-back="stage-assessment">Edit Answers</button>
-          <button id="restart" class="btn btn-primary">Start New</button>
+      </div>
+    </section>
+
+    <section id="guides">
+      <div class="container">
+        <h2 class="section-title">Meet Your Guides</h2>
+        <div class="ornamental-divider">✦</div>
+        <div class="grid-2">
+          <article class="guide-card">
+            <h3>Sanchari</h3>
+            <p>Sanchari brings together sacred storytelling, creative reflection, and visual expression to make spiritual wisdom feel accessible, beautiful, and alive.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Niranjan</h3>
+            <p>Niranjan guides the detailed drawing journey with calm structure, artistic clarity, and a devotional approach to line and form.</p>
+          </article>
         </div>
-      </section>
-    </main>
+        <p class="joint-line">Together, they create a space where art becomes meditation, mythology becomes personal, and learning becomes a lived experience.</p>
+      </div>
+    </section>
 
-    <canvas id="share-canvas" width="1080" height="1080" hidden></canvas>
+    <section id="testimonials">
+      <div class="container">
+        <h2 class="section-title">Voices From Past Participants</h2>
+        <p class="section-intro">Real reflections from learners who experienced the art sadhana journey.</p>
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <p>“From awareness to identity... I started at zero and discovered a clear inner path through this visual journey.”</p>
+            <p class="testimonial-name">Kalpana Durrani</p>
+          </article>
+          <article class="testimonial-card">
+            <p>“Best 5 days of my life. Full of peace, calmness, and focus. Thank you for this grounding and devotional experience.”</p>
+            <p class="testimonial-name">Archana Mignet</p>
+          </article>
+          <article class="testimonial-card">
+            <p>“Thank you so much Sanchari. This Shiva version came out beautifully. Hats off to the creativity and guidance.”</p>
+            <p class="testimonial-name">Aabha Shania</p>
+          </article>
+          <article class="testimonial-card">
+            <p>“Grateful to the Universe for this opportunity. Thank you Niranjan and Sanchari for guiding us through this meditative process.”</p>
+            <p class="testimonial-name">Shoba Gopalan</p>
+          </article>
+          <article class="testimonial-card">
+            <p>“Shiv-Shakti Valentine’s day was the best way to celebrate. The final artwork felt personal, meaningful, and joyful.”</p>
+            <p class="testimonial-name">Aryan Pariyar</p>
+          </article>
+          <article class="testimonial-card">
+            <p>“Om Namah Shivaya. Beautiful work and a beautiful process. I felt supported, focused, and creatively alive.”</p>
+            <p class="testimonial-name">Jyoti Khullar</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <script src="/app.js"></script>
-  </body>
+    <section id="register">
+      <div class="container">
+        <div class="final-cta">
+          <h2 class="section-title" style="margin-bottom:0.75rem;">Join the Navaratri Art Sadhana</h2>
+          <p>Three live evenings. One sacred creative journey. A chance to draw Durga, understand Navadurga, and experience Shakti through art.</p>
+          <p class="info-line">March 19–21 • Thursday–Saturday • 9:00 PM – 10:30 PM • Live Only • ₹111</p>
+          <a href="https://exly.live/eoaOC2" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top:0.6rem;">Reserve Your Spot</a>
+          <p class="small-note">Registrations are limited. No recordings will be provided.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Navaratri Art Sadhana • Live Online • By Sanchari &amp; Niranjan
+  </footer>
+
+  <script>
+    document.querySelectorAll('[data-scroll]').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        var targetId = this.getAttribute('href');
+        if (!targetId || targetId.charAt(0) !== '#') return;
+        var target = document.querySelector(targetId);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
 </html>
