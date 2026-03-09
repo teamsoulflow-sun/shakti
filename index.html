@@ -222,6 +222,16 @@
       margin-bottom: 0.25rem;
     }
 
+    .poster img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      object-fit: cover;
+      border-radius: calc(var(--radius) - 4px);
+      border: 1px solid rgba(143, 103, 44, 0.18);
+    }
+
     .soft-card,
     .grid-card,
     .feature,
@@ -258,6 +268,21 @@
     .grid-card {
       padding: 1.2rem;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .grid-card-media {
+      margin: -0.15rem -0.15rem 0.85rem;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(116, 87, 60, 0.16);
+      background: #f3ead7;
+    }
+
+    .grid-card-media img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
     }
 
     .grid-card:hover, .feature:hover, .guide-card:hover {
@@ -357,8 +382,9 @@
       border: 1px solid rgba(116, 87, 60, 0.14);
       border-radius: var(--radius);
       box-shadow: 0 6px 20px rgba(84, 58, 32, 0.08);
-      padding: 1.1rem;
+      padding: 0.5rem;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
     }
 
     .testimonial-card:hover {
@@ -366,17 +392,12 @@
       box-shadow: 0 14px 24px rgba(79, 53, 25, 0.14);
     }
 
-    .testimonial-card p {
-      margin: 0;
-      color: #48372c;
-      font-size: 0.96rem;
-    }
-
-    .testimonial-name {
-      margin-top: 0.8rem;
-      font-size: 0.9rem;
-      color: #6e5443;
-      font-weight: 700;
+    .testimonial-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: calc(var(--radius) - 8px);
+      object-fit: cover;
     }
 
     .final-cta {
@@ -474,12 +495,8 @@
             </div>
             <p class="small-note">Limited live spots. No recordings.</p>
           </div>
-          <div class="poster" aria-label="Durga Workshop Poster placeholder">
-            <div>
-              <span class="lotus">✾</span>
-              <strong>Durga Workshop Poster</strong>
-              <p class="muted">Hero artwork placeholder area for your workshop image</p>
-            </div>
+          <div class="poster" aria-label="Durga Workshop Poster">
+            <img src="shakti%20images/ChatGPT%20Image%20Mar%209%2C%202026%2C%2010_27_14%20PM.png" alt="Navaratri Art Sadhana Durga workshop poster" loading="eager">
           </div>
         </div>
       </div>
@@ -504,14 +521,23 @@
         <div class="ornamental-divider">✦</div>
         <div class="grid-3">
           <article class="grid-card">
+            <div class="grid-card-media">
+              <img src="shakti%20images/WhatsApp%20Image%202026-03-08%20at%2017.58.41.jpeg" alt="Durga Devi full head-to-toe ink artwork example" loading="lazy">
+            </div>
             <h3>Draw Durga Devi</h3>
             <p>Create a beautiful Durga Devi ink artwork, full head-to-toe, in a guided and beginner-friendly way.</p>
           </article>
           <article class="grid-card">
+            <div class="grid-card-media">
+              <img src="shakti%20images/ChatGPT%20Image%20Mar%209%2C%202026%2C%2006_23_47%20PM.png" alt="Navadurga visual storytelling and sketchnote example" loading="lazy">
+            </div>
             <h3>Learn Through Visual Storytelling</h3>
             <p>Understand the 9 forms of Navadurga through sketchnotes, symbolism, stories, and memorable visual learning.</p>
           </article>
           <article class="grid-card">
+            <div class="grid-card-media">
+              <img src="shakti%20images/jan%20posts%20%281%29.png" alt="Live class creation and reflection session example" loading="lazy">
+            </div>
             <h3>3 Live Classes of Empowerment</h3>
             <p>Experience three evenings of devotion, creation, reflection, and feminine power in a live shared space.</p>
           </article>
@@ -617,31 +643,34 @@
     <section id="testimonials">
       <div class="container">
         <h2 class="section-title">Voices From Past Participants</h2>
-        <p class="section-intro">Real reflections from learners who experienced the art sadhana journey.</p>
+        <p class="section-intro">Real learner posts and artwork from previous live journeys.</p>
         <div class="testimonials-grid">
           <article class="testimonial-card">
-            <p>“From awareness to identity... I started at zero and discovered a clear inner path through this visual journey.”</p>
-            <p class="testimonial-name">Kalpana Durrani</p>
+            <img src="shakti%20images/testimonial-1.png" alt="Participant artwork and testimonial screenshot 1" loading="lazy">
           </article>
           <article class="testimonial-card">
-            <p>“Best 5 days of my life. Full of peace, calmness, and focus. Thank you for this grounding and devotional experience.”</p>
-            <p class="testimonial-name">Archana Mignet</p>
+            <img src="shakti%20images/testimonial-2.png" alt="Participant artwork and testimonial screenshot 2" loading="lazy">
           </article>
           <article class="testimonial-card">
-            <p>“Thank you so much Sanchari. This Shiva version came out beautifully. Hats off to the creativity and guidance.”</p>
-            <p class="testimonial-name">Aabha Shania</p>
+            <img src="shakti%20images/testimonial-3.png" alt="Participant artwork and testimonial screenshot 3" loading="lazy">
           </article>
           <article class="testimonial-card">
-            <p>“Grateful to the Universe for this opportunity. Thank you Niranjan and Sanchari for guiding us through this meditative process.”</p>
-            <p class="testimonial-name">Shoba Gopalan</p>
+            <img src="shakti%20images/testimonial-4.png" alt="Participant artwork and testimonial screenshot 4" loading="lazy">
           </article>
           <article class="testimonial-card">
-            <p>“Shiv-Shakti Valentine’s day was the best way to celebrate. The final artwork felt personal, meaningful, and joyful.”</p>
-            <p class="testimonial-name">Aryan Pariyar</p>
+            <img src="shakti%20images/testimonial-5.png" alt="Participant artwork and testimonial screenshot 5" loading="lazy">
           </article>
           <article class="testimonial-card">
-            <p>“Om Namah Shivaya. Beautiful work and a beautiful process. I felt supported, focused, and creatively alive.”</p>
-            <p class="testimonial-name">Jyoti Khullar</p>
+            <img src="shakti%20images/testimonial-6.png" alt="Participant artwork and testimonial screenshot 6" loading="lazy">
+          </article>
+          <article class="testimonial-card">
+            <img src="shakti%20images/testimonial-7.png" alt="Participant artwork and testimonial screenshot 7" loading="lazy">
+          </article>
+          <article class="testimonial-card">
+            <img src="shakti%20images/testimonial-8.png" alt="Participant artwork and testimonial screenshot 8" loading="lazy">
+          </article>
+          <article class="testimonial-card">
+            <img src="shakti%20images/testimonial-9.png" alt="Participant artwork and testimonial screenshot 9" loading="lazy">
           </article>
         </div>
       </div>
