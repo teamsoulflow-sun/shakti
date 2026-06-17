@@ -3,707 +3,240 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Navaratri Art Sadhana</title>
-  <style>
-    :root {
-      --bg: #f6efdf;
-      --bg-soft: #fbf6ea;
-      --card: rgba(255, 252, 244, 0.88);
-      --ink: #33271f;
-      --muted: #6b5647;
-      --gold: #b68a3f;
-      --gold-deep: #8f672c;
-      --rust: #a15e3b;
-      --line: rgba(109, 83, 54, 0.2);
-      --shadow: 0 10px 32px rgba(76, 53, 28, 0.12);
-      --radius: 18px;
-      --radius-lg: 26px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: "Avenir Next", "Segoe UI", "Trebuchet MS", sans-serif;
-      line-height: 1.55;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(182, 138, 63, 0.1), transparent 35%),
-        radial-gradient(circle at 88% 18%, rgba(161, 94, 59, 0.09), transparent 36%),
-        repeating-linear-gradient(
-          0deg,
-          rgba(255, 255, 255, 0.05) 0px,
-          rgba(255, 255, 255, 0.05) 1px,
-          transparent 1px,
-          transparent 4px
-        ),
-        var(--bg);
-    }
-
-    h1, h2, h3, h4 {
-      margin: 0 0 0.6rem;
-      line-height: 1.2;
-      font-family: "Georgia", "Times New Roman", serif;
-      letter-spacing: 0.01em;
-      color: #2f241d;
-    }
-
-    p { margin: 0 0 1rem; }
-    .muted { color: var(--muted); }
-
-    .container {
-      width: min(1120px, 92%);
-      margin: 0 auto;
-    }
-
-    section {
-      padding: 4.4rem 0;
-      scroll-margin-top: 80px;
-    }
-
-    .ornamental-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.85rem;
-      margin: 1rem 0 1.35rem;
-      color: var(--gold-deep);
-      opacity: 0.9;
-      font-size: 1.05rem;
-    }
-
-    .ornamental-divider::before,
-    .ornamental-divider::after {
-      content: "";
-      width: 60px;
-      max-width: 20vw;
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--gold), transparent);
-    }
-
-    .hero-wrap {
-      padding-top: 5.5rem;
-      padding-bottom: 4rem;
-    }
-
-    .hero {
-      background: linear-gradient(145deg, rgba(255, 250, 240, 0.9), rgba(244, 231, 209, 0.72));
-      border: 1px solid rgba(182, 138, 63, 0.18);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .hero-inner {
-      display: grid;
-      gap: 1.4rem;
-      padding: 1.35rem;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold-deep);
-      border: 1px solid rgba(143, 103, 44, 0.25);
-      padding: 0.32rem 0.62rem;
-      border-radius: 999px;
-      background: rgba(255, 248, 233, 0.85);
-      margin-bottom: 0.85rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 6vw, 3.6rem);
-      margin-bottom: 0.4rem;
-    }
-
-    .hook {
-      font-size: clamp(1.08rem, 2.8vw, 1.44rem);
-      color: #3d2a22;
-      margin-bottom: 0.75rem;
-      font-weight: 600;
-    }
-
-    .hero-copy p {
-      max-width: 62ch;
-    }
-
-    .info-line {
-      font-weight: 600;
-      color: #513a2d;
-      margin: 1rem 0 0.75rem;
-      font-size: 0.98rem;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1.25rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid transparent;
-      text-decoration: none;
-      border-radius: 999px;
-      font-weight: 700;
-      padding: 0.78rem 1.2rem;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
-      cursor: pointer;
-      font-size: 0.96rem;
-      line-height: 1;
-      white-space: nowrap;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #c89a4f, #b07e37);
-      color: #fffdf7;
-      box-shadow: 0 8px 18px rgba(145, 103, 41, 0.28);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(145, 103, 41, 0.35);
-      background: linear-gradient(135deg, #d2a657, #b7843a);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 252, 246, 0.86);
-      color: #4c372b;
-      border-color: rgba(143, 103, 44, 0.3);
-    }
-
-    .btn-secondary:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 248, 235, 0.96);
-      box-shadow: 0 7px 16px rgba(88, 62, 34, 0.14);
-    }
-
-    .small-note {
-      margin-top: 0.8rem;
-      color: #6e5443;
-      font-size: 0.92rem;
-    }
-
-    .poster {
-      border-radius: var(--radius);
-      border: 1px solid rgba(143, 103, 44, 0.28);
-      background:
-        linear-gradient(150deg, rgba(255, 250, 240, 0.86), rgba(242, 227, 198, 0.76)),
-        radial-gradient(circle at 75% 25%, rgba(182, 138, 63, 0.2), transparent 45%);
-      min-height: 290px;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 1.2rem;
-      color: #5e4435;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-
-    .poster .lotus {
-      font-size: 2rem;
-      color: var(--gold-deep);
-      margin-bottom: 0.35rem;
-      display: block;
-    }
-
-    .poster strong {
-      display: block;
-      font-family: "Georgia", serif;
-      font-size: 1.08rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .poster img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      min-height: 290px;
-      object-fit: cover;
-      border-radius: calc(var(--radius) - 4px);
-      border: 1px solid rgba(143, 103, 44, 0.18);
-    }
-
-    .soft-card,
-    .grid-card,
-    .feature,
-    .guide-card,
-    .flow-step {
-      background: var(--card);
-      border: 1px solid rgba(116, 87, 60, 0.14);
-      border-radius: var(--radius);
-      box-shadow: 0 6px 20px rgba(84, 58, 32, 0.08);
-    }
-
-    .soft-card {
-      padding: 1.35rem;
-    }
-
-    .section-title {
-      font-size: clamp(1.55rem, 3.4vw, 2.2rem);
-      text-align: center;
-      margin-bottom: 0.35rem;
-    }
-
-    .section-intro {
-      text-align: center;
-      color: var(--muted);
-      max-width: 74ch;
-      margin: 0.25rem auto 2rem;
-    }
-
-    .grid-3, .grid-2, .grid-4 {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .grid-card {
-      padding: 1.2rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .grid-card-media {
-      margin: -0.15rem -0.15rem 0.85rem;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(116, 87, 60, 0.16);
-      background: #f3ead7;
-    }
-
-    .grid-card-media img {
-      display: block;
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-    }
-
-    .grid-card:hover, .feature:hover, .guide-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 24px rgba(79, 53, 25, 0.14);
-    }
-
-    .grid-card h3, .feature h3 {
-      font-size: 1.12rem;
-      margin-bottom: 0.45rem;
-      color: #3b2a21;
-    }
-
-    .feature {
-      padding: 1.05rem;
-    }
-
-    .timeline {
-      display: grid;
-      gap: 0.95rem;
-      margin-top: 1.2rem;
-    }
-
-    .flow-step {
-      padding: 1rem;
-      position: relative;
-    }
-
-    .flow-step .num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      margin-bottom: 0.55rem;
-      background: linear-gradient(140deg, #c89a4f, #9f7334);
-      color: #fff9ef;
-      font-weight: 700;
-      font-size: 0.82rem;
-    }
-
-    .list-wrap {
-      background: var(--card);
-      border: 1px solid rgba(116, 87, 60, 0.14);
-      border-radius: var(--radius);
-      padding: 1.2rem 1.25rem;
-      box-shadow: 0 6px 20px rgba(84, 58, 32, 0.08);
-    }
-
-    ul.clean-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 0.65rem;
-    }
-
-    .clean-list li {
-      padding-left: 1.5rem;
-      position: relative;
-    }
-
-    .clean-list li::before {
-      content: "✦";
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--gold-deep);
-      font-size: 0.9rem;
-    }
-
-    .guide-card {
-      padding: 1.2rem;
-    }
-
-    .guide-card h3 {
-      margin-bottom: 0.45rem;
-      font-size: 1.2rem;
-    }
-
-    .joint-line {
-      text-align: center;
-      max-width: 70ch;
-      margin: 1.2rem auto 0;
-      color: #523f33;
-      font-style: italic;
-    }
-
-    .testimonials-grid {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .testimonial-card {
-      background: var(--card);
-      border: 1px solid rgba(116, 87, 60, 0.14);
-      border-radius: var(--radius);
-      box-shadow: 0 6px 20px rgba(84, 58, 32, 0.08);
-      padding: 0.5rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      overflow: hidden;
-    }
-
-    .testimonial-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 24px rgba(79, 53, 25, 0.14);
-    }
-
-    .testimonial-card img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border-radius: calc(var(--radius) - 8px);
-      object-fit: cover;
-    }
-
-    .final-cta {
-      text-align: center;
-      background:
-        linear-gradient(160deg, rgba(255, 250, 240, 0.94), rgba(244, 232, 209, 0.8));
-      border: 1px solid rgba(143, 103, 44, 0.2);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
-      padding: 2rem 1rem;
-    }
-
-    footer {
-      border-top: 1px solid rgba(109, 83, 54, 0.16);
-      margin-top: 3rem;
-      padding: 1.4rem 0 2rem;
-      text-align: center;
-      color: #6a5648;
-      font-size: 0.9rem;
-    }
-
-    .mobile-sticky {
-      position: fixed;
-      top: 0;
-      inset-inline: 0;
-      z-index: 40;
-      background: rgba(253, 246, 234, 0.95);
-      border-bottom: 1px solid rgba(143, 103, 44, 0.22);
-      padding: 0.5rem 0.8rem;
-      backdrop-filter: blur(8px);
-    }
-
-    .mobile-sticky .btn {
-      width: 100%;
-      padding: 0.75rem 1rem;
-      font-size: 0.92rem;
-    }
-
-    @media (min-width: 720px) {
-      .hero-inner { padding: 2rem; }
-      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .testimonials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .timeline { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-      .flow-step { min-height: 210px; }
-      .flow-step::after {
-        content: "";
-        position: absolute;
-        right: -0.52rem;
-        top: 50%;
-        width: 0.95rem;
-        height: 1px;
-        background: linear-gradient(to right, rgba(182,138,63,0.45), transparent);
-      }
-      .flow-step:last-child::after { display: none; }
-    }
-
-    @media (min-width: 920px) {
-      .hero-inner {
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 1.8rem;
-        align-items: center;
-      }
-      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .testimonials-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .mobile-sticky { display: none; }
-      .hero-wrap { padding-top: 3.4rem; }
-    }
-
-    @media (max-width: 919px) {
-      .hero-wrap { padding-top: 5.2rem; }
-    }
-  </style>
+  <meta name="description" content="Join the 90-minute LifeBook Workshop and turn one life lesson into the first chapter seed of your personal LifeBook." />
+  <title>LifeBook Workshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="mobile-sticky">
-    <a href="https://exly.live/eoaOC2" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Reserve Your Spot</a>
-  </div>
+  <a class="skip-link" href="#investment">Skip to checkout</a>
 
-  <main>
-    <section class="hero-wrap">
-      <div class="container hero">
-        <div class="hero-inner">
-          <div class="hero-copy">
-            <span class="eyebrow">Live Sacred Workshop</span>
-            <h1>Navaratri Art Sadhana</h1>
-            <p class="hook">Don’t just worship Shakti. Embody her.</p>
-            <p>A 3-day live sacred art journey to draw Durga Devi, learn Navadurga through visual storytelling, and awaken courage, intuition, and feminine power.</p>
-            <p class="info-line">March 19–21 • Thursday–Saturday • 9:00 PM – 10:30 PM • Live Only • ₹111</p>
-            <p class="muted">A beautiful online experience of sacred storytelling, symbolism, sketchnoting, and devotional art.</p>
-            <div class="btn-row">
-              <a href="https://exly.live/eoaOC2" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Reserve Your Spot</a>
-              <a href="#experience" class="btn btn-secondary" data-scroll>See What You’ll Experience</a>
-            </div>
-            <p class="small-note">Limited live spots. No recordings.</p>
-          </div>
-          <div class="poster" aria-label="Durga Workshop Poster">
-            <img src="shakti%20images/ChatGPT%20Image%20Mar%209%2C%202026%2C%2010_27_14%20PM.png" alt="Navaratri Art Sadhana Durga workshop poster" loading="eager">
-          </div>
+  <header class="site-header" aria-label="LifeBook Workshop">
+    <a class="brand" href="#top">LifeBook</a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#message">Message</a>
+      <a href="#create">Create</a>
+      <a href="#journey">Journey</a>
+      <a href="#investment">Join</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero sales-hero" aria-labelledby="hero-title">
+      <div class="container hero-copy">
+        <div class="countdown" aria-label="Workshop countdown">
+          <div><strong>90</strong><span>Minutes</span></div>
+          <div><strong>1</strong><span>Life Lesson</span></div>
+          <div><strong>1</strong><span>Memory</span></div>
+          <div><strong>1</strong><span>Chapter Seed</span></div>
+        </div>
+        <p class="eyebrow">If you have felt pulled toward writing your story, but never knew where to begin...</p>
+        <h1 id="hero-title">Uncover the Book Hiding Inside Your Life</h1>
+        <p class="lede">Join the 90-minute LifeBook Workshop and turn one honest memory into the first chapter seed of your personal LifeBook.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://soulgrow.exlyapp.com/checkout/42dfafb8-dee0-4951-a05d-ef381aaa7c07" target="_blank" rel="noopener noreferrer">Get My Spot Now</a>
+          <a class="button secondary" href="#message">Read the Invitation</a>
+        </div>
+        <div class="spotline">
+          <span>Live creative writing experience</span>
+          <span>For women ready to begin</span>
         </div>
       </div>
     </section>
 
-    <section id="what-this-is">
-      <div class="container">
-        <h2 class="section-title">This Is Not Just an Art Workshop</h2>
-        <div class="ornamental-divider">Lotus</div>
-        <div class="soft-card">
-          <p><strong>This is a creative sadhana.</strong></p>
-          <p>In this special Navaratri experience, we combine sacred storytelling, visual notetaking, symbolism, and guided art to help you experience Durga in a more personal, meaningful, and creative way.</p>
-          <p>You will not only learn about the Goddess. You will draw, reflect, and engage with her symbols through your own hands.</p>
-          <p class="muted"><strong>No prior drawing experience is required.</strong> Just curiosity, devotion, and a pen.</p>
+    <section id="message" class="section-band" aria-labelledby="message-title">
+      <div class="container narrow-copy">
+        <p class="section-kicker">“Who am I to write a book?”</p>
+        <h2 id="message-title">Maybe you have started and stopped before.</h2>
+        <p>You opened a notebook. You wrote a few lines. Then you closed it again because a voice inside asked whether your story was really important enough.</p>
+        <p>Or maybe you have never started at all. Not because you have nothing to say, but because you have lived through so much that you do not know which memory, lesson, or moment should come first.</p>
+        <ul class="quote-list">
+          <li>Where do I even begin?</li>
+          <li>Will it sound boring?</li>
+          <li>Is my story important enough?</li>
+          <li>Who am I to write a book?</li>
+        </ul>
+        <p><strong>If that question has been stopping you, this workshop is the gentle beginning you have been looking for.</strong></p>
+      </div>
+    </section>
+
+    <section class="section-band deep" aria-labelledby="permission-title">
+      <div class="container split">
+        <div>
+          <p class="section-kicker">The waiting trap</p>
+          <h2 id="permission-title">Most women are waiting to feel ready before they write.</h2>
+        </div>
+        <div class="prose">
+          <p>They wait for a perfect life story, a perfect writing style, a perfect plan, or a perfect version of themselves.</p>
+          <p>But confidence does not always arrive before writing. Sometimes confidence is built while writing.</p>
+          <p>Your story does not need to be dramatic to be meaningful. Your life has already been teaching you something. Now it is time to write it.</p>
+          <a class="text-cta" href="https://soulgrow.exlyapp.com/checkout/42dfafb8-dee0-4951-a05d-ef381aaa7c07" target="_blank" rel="noopener noreferrer">It is time to begin</a>
         </div>
       </div>
     </section>
 
-    <section id="experience">
+    <section id="create" class="section-band" aria-labelledby="create-title">
       <div class="container">
-        <h2 class="section-title">What You’ll Experience</h2>
-        <div class="ornamental-divider">✦</div>
-        <div class="grid-3">
-          <article class="grid-card">
-            <div class="grid-card-media">
-              <img src="shakti%20images/WhatsApp%20Image%202026-03-08%20at%2017.58.41.jpeg" alt="Durga Devi full head-to-toe ink artwork example" loading="lazy">
-            </div>
-            <h3>Draw Durga Devi</h3>
-            <p>Create a beautiful Durga Devi ink artwork, full head-to-toe, in a guided and beginner-friendly way.</p>
-          </article>
-          <article class="grid-card">
-            <div class="grid-card-media">
-              <img src="shakti%20images/ChatGPT%20Image%20Mar%209%2C%202026%2C%2006_23_47%20PM.png" alt="Navadurga visual storytelling and sketchnote example" loading="lazy">
-            </div>
-            <h3>Learn Through Visual Storytelling</h3>
-            <p>Understand the 9 forms of Navadurga through sketchnotes, symbolism, stories, and memorable visual learning.</p>
-          </article>
-          <article class="grid-card">
-            <div class="grid-card-media">
-              <img src="shakti%20images/jan%20posts%20%281%29.png" alt="Live class creation and reflection session example" loading="lazy">
-            </div>
-            <h3>3 Live Classes of Empowerment</h3>
-            <p>Experience three evenings of devotion, creation, reflection, and feminine power in a live shared space.</p>
-          </article>
+        <div class="centered">
+          <p class="section-kicker">One workshop can change your relationship with your voice</p>
+          <h2 id="create-title">By the end of 90 minutes, you will not be staring at a blank page.</h2>
+          <p>You will have the beginning of your LifeBook.</p>
+        </div>
+        <div class="outcome-grid">
+          <article class="outcome-card"><span>01</span><h3>One powerful life lesson chosen</h3></article>
+          <article class="outcome-card"><span>02</span><h3>One real memory connected to that lesson</h3></article>
+          <article class="outcome-card"><span>03</span><h3>One simple chapter structure</h3></article>
+          <article class="outcome-card"><span>04</span><h3>One written chapter seed</h3></article>
+          <article class="outcome-card"><span>05</span><h3>A clearer idea of the book inside your life</h3></article>
+          <article class="outcome-card"><span>06</span><h3>Confidence that your story matters</h3></article>
         </div>
       </div>
     </section>
 
-    <section id="special">
-      <div class="container">
-        <h2 class="section-title">Why This Workshop Feels Different</h2>
-        <div class="ornamental-divider">✾</div>
-        <div class="grid-4">
-          <article class="feature">
-            <h3>Sacred Art Sadhana</h3>
-            <p>This is not only about drawing. It is about turning art into a meaningful spiritual practice.</p>
-          </article>
-          <article class="feature">
-            <h3>Transformational, Yet Concrete</h3>
-            <p>You leave with both a beautiful completed artwork and a felt inner shift.</p>
-          </article>
-          <article class="feature">
-            <h3>Embody the Goddess Within</h3>
-            <p>Through Durga’s symbols and stories, reconnect with courage, grace, intuition, and inner Shakti.</p>
-          </article>
-          <article class="feature">
-            <h3>Learn Navadurga Visually</h3>
-            <p>A simple and memorable way to understand the forms of Durga through visual notetaking and symbolism.</p>
-          </article>
+    <section class="section-band warm" aria-labelledby="method-title">
+      <div class="container method-grid">
+        <div>
+          <p class="section-kicker">The LifeBook method</p>
+          <h2 id="method-title">Life Lesson → Memory → Meaning → Message</h2>
+          <p>Most people try to write from a topic. Personal writing becomes powerful when it begins with a real moment.</p>
+        </div>
+        <div class="prompt-panel light">
+          <p>Workshop opening prompt</p>
+          <blockquote>“I did not learn this lesson from a book. I learned it when…”</blockquote>
         </div>
       </div>
     </section>
 
-    <section id="flow">
+    <section class="gallery section-band" aria-labelledby="gallery-title">
       <div class="container">
-        <h2 class="section-title">How the Experience Unfolds</h2>
-        <p class="section-intro">The workshop follows a simple sacred rhythm that makes the experience immersive, grounded, and meaningful.</p>
-        <div class="timeline">
-          <article class="flow-step">
-            <span class="num">1</span>
-            <h3>Invocation</h3>
-            <p>Prepare the space and enter the practice with awareness.</p>
-          </article>
-          <article class="flow-step">
-            <span class="num">2</span>
-            <h3>Five Senses Activation</h3>
-            <p>Use sight, sound, smell, taste, and touch to become fully present.</p>
-          </article>
-          <article class="flow-step">
-            <span class="num">3</span>
-            <h3>Sankalpa</h3>
-            <p>Set a clear inner intention before beginning.</p>
-          </article>
-          <article class="flow-step">
-            <span class="num">4</span>
-            <h3>Art Sadhana</h3>
-            <p>Draw, learn, observe, and create with devotion and focus.</p>
-          </article>
-          <article class="flow-step">
-            <span class="num">5</span>
-            <h3>Reflection &amp; Culmination</h3>
-            <p>Complete the artwork, reflect on the symbolism, and integrate the experience.</p>
-          </article>
+        <div class="centered">
+          <p class="section-kicker">LifeBook pages</p>
+          <h2 id="gallery-title">Your ordinary moments can become visible, beautiful, and meaningful.</h2>
+        </div>
+        <div class="image-grid">
+          <figure>
+            <img src="lifebook-images/resilience-buddha-bowl.jpeg" alt="LifeBook page about resilience with an illustrated Buddha bowl" loading="lazy" />
+            <figcaption>Resilience</figcaption>
+          </figure>
+          <figure>
+            <img src="lifebook-images/memories-joy.jpeg" alt="LifeBook page about memories and joy with illustrated blocks" loading="lazy" />
+            <figcaption>Memories</figcaption>
+          </figure>
+          <figure>
+            <img src="lifebook-images/window-view.jpeg" alt="LifeBook page about spiritual practice and a window view" loading="lazy" />
+            <figcaption>Belief</figcaption>
+          </figure>
+          <figure>
+            <img src="lifebook-images/bravest-thing.jpeg" alt="LifeBook page about the bravest thing done" loading="lazy" />
+            <figcaption>Courage</figcaption>
+          </figure>
+          <figure>
+            <img src="lifebook-images/wall-of-fame.jpeg" alt="LifeBook wall of fame page with achievement drawings" loading="lazy" />
+            <figcaption>Pride</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section id="who-for">
+    <section class="section-band deep" aria-labelledby="included-title">
       <div class="container">
-        <h2 class="section-title">Who This Is For</h2>
-        <p class="section-intro">This workshop is especially beautiful for you if you resonate with any of these:</p>
-        <div class="list-wrap">
-          <ul class="clean-list">
-            <li>Women interested in spirituality and self-growth</li>
-            <li>Beginners in drawing</li>
-            <li>Creative learners and visual thinkers</li>
-            <li>Mythology and symbolism lovers</li>
-            <li>Journaling and sketchnoting practitioners</li>
-            <li>Anyone longing for a meaningful Navaratri experience</li>
-          </ul>
-          <p style="margin-top:1rem;"><strong>No prior drawing experience is required.</strong></p>
+        <div class="centered">
+          <p class="section-kicker">What happens inside the workshop</p>
+          <h2 id="included-title">This is not a lecture. You will write with me.</h2>
+        </div>
+        <div class="flow-list">
+          <article><span>1</span><h3>Find the Lesson</h3><p>Uncover one life lesson that shaped you.</p></article>
+          <article><span>2</span><h3>Find the Memory</h3><p>Connect that lesson to a real moment from your life.</p></article>
+          <article><span>3</span><h3>Shape the Chapter</h3><p>Learn a simple structure to turn your memory into writing.</p></article>
+          <article><span>4</span><h3>Write the Seed</h3><p>Begin your LifeBook chapter live in the session.</p></article>
+          <article><span>5</span><h3>See the Book</h3><p>Understand how this chapter can grow into a full LifeBook.</p></article>
         </div>
       </div>
     </section>
 
-    <section id="guides">
-      <div class="container">
-        <h2 class="section-title">Meet Your Guides</h2>
-        <div class="ornamental-divider">✦</div>
-        <div class="grid-2">
-          <article class="guide-card">
-            <h3>Sanchari</h3>
-            <p>Sanchari brings together sacred storytelling, creative reflection, and visual expression to make spiritual wisdom feel accessible, beautiful, and alive.</p>
-          </article>
-          <article class="guide-card">
-            <h3>Niranjan</h3>
-            <p>Niranjan guides the detailed drawing journey with calm structure, artistic clarity, and a devotional approach to line and form.</p>
-          </article>
+    <section class="section-band" aria-labelledby="right-title">
+      <div class="container split">
+        <div>
+          <p class="section-kicker">This is made for you if</p>
+          <h2 id="right-title">You know there is something inside you, but you need a gentle way to bring it out.</h2>
         </div>
-        <p class="joint-line">Together, they create a space where art becomes meditation, mythology becomes personal, and learning becomes a lived experience.</p>
+        <ul class="check-list">
+          <li>You have always wanted to write a book about yourself.</li>
+          <li>You have life lessons you want to express.</li>
+          <li>You enjoy journaling, reflection, storytelling, or creative exercises.</li>
+          <li>You are healing, growing, becoming, and documenting your journey.</li>
+          <li>You do not want to keep postponing your voice.</li>
+        </ul>
       </div>
     </section>
 
-    <section id="testimonials">
-      <div class="container">
-        <h2 class="section-title">Voices From Past Participants</h2>
-        <p class="section-intro">Real learner posts and artwork from previous live journeys.</p>
-        <div class="testimonials-grid">
-          <article class="testimonial-card">
-            <img src="shakti%20images/testimonial-1.png" alt="Participant artwork and testimonial screenshot 1" loading="lazy">
-          </article>
-          <article class="testimonial-card">
-            <img src="shakti%20images/testimonial-2.png" alt="Participant artwork and testimonial screenshot 2" loading="lazy">
-          </article>
-          <article class="testimonial-card">
-            <img src="shakti%20images/testimonial-3.png" alt="Participant artwork and testimonial screenshot 3" loading="lazy">
-          </article>
-          <article class="testimonial-card">
-            <img src="shakti%20images/testimonial-4.png" alt="Participant artwork and testimonial screenshot 4" loading="lazy">
-          </article>
-          <article class="testimonial-card">
-            <img src="shakti%20images/testimonial-5.png" alt="Participant artwork and testimonial screenshot 5" loading="lazy">
-          </article>
-          <article class="testimonial-card">
-            <img src="shakti%20images/testimonial-6.png" alt="Participant artwork and testimonial screenshot 6" loading="lazy">
-          </article>
-          <article class="testimonial-card">
-            <img src="shakti%20images/testimonial-7.png" alt="Participant artwork and testimonial screenshot 7" loading="lazy">
-          </article>
-          <article class="testimonial-card">
-            <img src="shakti%20images/testimonial-8.png" alt="Participant artwork and testimonial screenshot 8" loading="lazy">
-          </article>
-          <article class="testimonial-card">
-            <img src="shakti%20images/testimonial-9.png" alt="Participant artwork and testimonial screenshot 9" loading="lazy">
-          </article>
+    <section id="journey" class="section-band warm" aria-labelledby="journey-title">
+      <div class="container journey-grid">
+        <div>
+          <p class="section-kicker">Continue into the 11-day LifeBook Creation Journey</p>
+          <h2 id="journey-title">Find your confidence in 11 chapters.</h2>
+          <p>If the 90-minute workshop helps you find one chapter, the 11-day bootcamp helps you complete the whole LifeBook.</p>
+          <p>You will receive the SoulGrow Zen Kit at home and fill your own LifeBook through guided writing, sketching, reflection, and illustrated story pages.</p>
+        </div>
+        <div class="details-panel">
+          <h3>11-Day LifeBook Creation Journey</h3>
+          <dl>
+            <div><dt>Includes</dt><dd>SoulGrow Zen Kit + 11 live guided sessions</dd></div>
+            <div><dt>Price</dt><dd>₹4786/-</dd></div>
+            <div><dt>Start Date</dt><dd>22nd June</dd></div>
+            <div><dt>Time</dt><dd>4–5 PM</dd></div>
+            <div><dt>Kit</dt><dd>Delivered to your home</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <section id="register">
-      <div class="container">
-        <div class="final-cta">
-          <h2 class="section-title" style="margin-bottom:0.75rem;">Join the Navaratri Art Sadhana</h2>
-          <p>Three live evenings. One sacred creative journey. A chance to draw Durga, understand Navadurga, and experience Shakti through art.</p>
-          <p class="info-line">March 19–21 • Thursday–Saturday • 9:00 PM – 10:30 PM • Live Only • ₹111</p>
-          <a href="https://exly.live/eoaOC2" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top:0.6rem;">Reserve Your Spot</a>
-          <p class="small-note">Registrations are limited. No recordings will be provided.</p>
+    <section id="investment" class="investment section-band deep" aria-labelledby="investment-title">
+      <div class="container investment-panel">
+        <p class="section-kicker">Your investment today</p>
+        <h2 id="investment-title">Join the 90-minute LifeBook Workshop</h2>
+        <p>Come discover the book hiding inside your life. One page at a time. One memory at a time. One chapter at a time.</p>
+        <div class="price-box">
+          <span>Live Workshop</span>
+          <strong>90 Minutes</strong>
+          <small>Begin your first LifeBook chapter in the workshop itself.</small>
         </div>
+        <a class="button primary large" href="https://soulgrow.exlyapp.com/checkout/42dfafb8-dee0-4951-a05d-ef381aaa7c07" target="_blank" rel="noopener noreferrer">Secure My Spot Now</a>
+      </div>
+    </section>
+
+    <section class="section-band" aria-labelledby="faq-title">
+      <div class="container faq">
+        <div class="centered">
+          <p class="section-kicker">Frequently asked questions</p>
+          <h2 id="faq-title">Before you join</h2>
+        </div>
+        <details>
+          <summary>I am not a good writer. Will this work for me?</summary>
+          <p>Yes. This workshop does not begin with perfect writing. It begins with one honest memory and one lesson your life has already taught you.</p>
+        </details>
+        <details>
+          <summary>I do not know what my book is about. Is it too early?</summary>
+          <p>No. This is exactly where the workshop begins. You will find one lesson, one memory, and one chapter seed before thinking about the whole book.</p>
+        </details>
+        <details>
+          <summary>Will I actually write during the workshop?</summary>
+          <p>Yes. This is a live creative writing experience. You will write with guidance during the 90 minutes.</p>
+        </details>
+        <details>
+          <summary>What will I have at the end?</summary>
+          <p>You will leave with a chosen life lesson, a memory connected to it, a chapter structure, and the beginning of your LifeBook chapter.</p>
+        </details>
       </div>
     </section>
   </main>
 
   <footer>
-    Navaratri Art Sadhana • Live Online • By Sanchari &amp; Niranjan
+    <p>LifeBook Workshop • SoulGrow Zen Kit • Guided by Sanchari</p>
   </footer>
 
-  <script>
-    document.querySelectorAll('[data-scroll]').forEach(function(link) {
-      link.addEventListener('click', function(e) {
-        var targetId = this.getAttribute('href');
-        if (!targetId || targetId.charAt(0) !== '#') return;
-        var target = document.querySelector(targetId);
-        if (!target) return;
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-  </script>
+  <script src="app.js" defer></script>
 </body>
 </html>
