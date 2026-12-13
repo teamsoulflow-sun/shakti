@@ -10,6 +10,7 @@ if (imageViewer && typeof imageViewer.showModal === 'function') {
   document.querySelectorAll('[data-lightbox]').forEach(link => {
     link.addEventListener('click', event => {
       event.preventDefault();
+      imageViewer.classList.toggle('document-viewer', link.hasAttribute('data-document'));
       viewerImage.src = link.href;
       viewerImage.alt = link.querySelector('img').alt;
       viewerCaption.textContent = link.dataset.caption || '';
