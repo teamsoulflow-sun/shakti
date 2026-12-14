@@ -39,7 +39,8 @@
 .video-date{background:var(--purple);color:white;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:16px 18px;font-size:14px;line-height:1.4}
 .video-date strong{font-family:'Space Grotesk',sans-serif;letter-spacing:-.025em;font-size:18px}
 .video-date span{font-weight:700;color:var(--yellow)}
-.video-space{aspect-ratio:4/3;background:#f5f1ff;min-height:240px}
+.video-space{position:relative;aspect-ratio:16/9;background:#211434;min-height:0}
+.video-space iframe{display:block;position:absolute;inset:0;width:100%;height:100%;border:0}
 .video-format{font-size:11px;line-height:1.5;font-weight:700;letter-spacing:.075em;text-align:center;margin:0;padding:15px 12px;border-top:1px solid var(--line)}
 .outcomes{background:var(--pale);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .outcomes .section-intro{max-width:790px}
