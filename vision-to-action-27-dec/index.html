@@ -9,6 +9,39 @@
 <link rel="stylesheet" href="styles.css">
 <script src="config.js" defer></script>
 <script src="app.js" defer></script>
+
+<style>
+/* Testimonial wall — original participant screenshots, restyled for this workshop. */
+.testimonial-section{background:#f4eddd;border-top:1px solid var(--line)}
+.testimonial-section .eyebrow{margin:0 auto 12px;max-width:none}
+.testimonial-section .section-intro{margin:16px auto 0}
+.testimonial-wall{columns:4;column-gap:17px;margin-top:34px}
+.feedback-tile{display:inline-block;vertical-align:top;break-inside:avoid;width:100%;margin:0 0 17px;padding:12px;background:#fffbf2;border:1px solid var(--line);border-radius:5px;box-shadow:3px 4px 0 #e0d6bc}
+.feedback-tile.reflection-tile{background:#f3e7c6;border-color:#d7c28a}.feedback-tile.community-tile{background:#e1e9d9;border-color:#b6c9ae}
+.feedback-kind{margin:0 0 10px;font-size:.67rem;font-weight:800;line-height:1.4;letter-spacing:.035em;text-transform:uppercase;color:var(--terra)}
+.reflection-tile .feedback-kind{color:#69501b}.community-tile .feedback-kind{color:var(--forest)}
+.feedback-screenshot{display:block;overflow:hidden;border:1px solid var(--line);border-radius:4px;background:white;text-decoration:none;transition:box-shadow .15s}
+.feedback-screenshot img{width:100%;height:auto;object-fit:contain}
+.feedback-screenshot>span{display:flex;justify-content:space-between;gap:5px;padding:9px;font-size:.73rem;font-weight:800;line-height:1.4;border-top:1px solid var(--line);color:var(--forest)}
+.feedback-screenshot:hover{box-shadow:2px 2px 0 var(--terra)}
+.feedback-tile figcaption{line-height:1.5;margin-top:12px;overflow-wrap:anywhere}
+.feedback-tile figcaption>strong{display:block;font-size:.85rem;line-height:1.4}
+.feedback-tile figcaption>span{display:block;color:#54665b;font-size:.72rem;line-height:1.45;margin-top:4px}
+.feedback-tile blockquote{font-family:var(--display);font-size:1.05rem;line-height:1.45;margin:12px 0 0;letter-spacing:-.02em}
+.feedback-note{font-size:.78rem;color:#54665b;line-height:1.65;margin:21px auto 0;text-align:center;max-width:850px}
+.feedback-cta{display:flex;justify-content:center;margin-top:28px}
+.feedback-dialog{border:1px solid var(--line);border-radius:8px;padding:0;background:var(--paper);color:var(--ink);width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+.feedback-dialog::backdrop{background:rgba(14,30,24,.85)}
+.feedback-dialog-bar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 16px;z-index:1}
+.feedback-dialog-bar p{font-size:.83rem;font-weight:700}
+.feedback-dialog-close{font:inherit;font-weight:800;flex-shrink:0;min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:4px;color:var(--forest);background:var(--cream);cursor:pointer}
+.feedback-dialog-close:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.feedback-dialog img{width:100%;height:auto;display:block}
+@media(max-width:1000px){.testimonial-wall{columns:3}}
+@media(max-width:680px){.testimonial-wall{columns:2;column-gap:11px;margin-top:25px}.feedback-tile{margin-bottom:12px;padding:8px;box-shadow:2px 3px 0 #e0d6bc}.feedback-kind{font-size:.60rem;letter-spacing:0}.feedback-screenshot>span{padding:7px;font-size:.65rem}.feedback-tile figcaption>strong{font-size:.75rem}.feedback-tile figcaption>span{font-size:.64rem}.feedback-tile blockquote{font-size:.91rem}.feedback-cta .button{width:100%}.feedback-dialog-bar{padding:8px 10px}}
+@media(max-width:360px){.testimonial-wall{columns:1}}
+@media(prefers-reduced-motion:reduce){.feedback-screenshot{transition:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,11 +92,24 @@
 <section class="section cream" id="mentor"><div class="shell">
 <div class="mentor-grid"><figure class="mentor-photo taped"><img src="assets/sanchari-teaching.jpg" alt="Sanchari guiding an in-person workshop" width="1067" height="1422" loading="lazy"><figcaption>Artist · Creative journaling coach</figcaption></figure>
 <div class="mentor-copy"><h2>Learn with Sanchari.</h2><p>Sanchari is an artist, creative journaling coach and vision board mentor. She helps people find clarity through creativity and turn their ideas into practical action.</p><h3>The D.R.E.A.M. journaling method</h3><p>Use guided reflection to define your dreams, understand why they matter, imagine the experience and choose what to do next.</p><h3>The 3M philosophy</h3><ul class="three-ms"><li><strong>Manifestation</strong><span>Believe in the possibility.</span></li><li><strong>Mehnatfestation</strong><span>Do the work.</span></li><li><strong>Momentum</strong><span>Keep showing up.</span></li></ul></div></div>
-<div class="testimonials"><h3>In our students' own words.</h3><div class="testimonials-grid">
-<figure><blockquote>“Your expertise and passion made the workshop engaging and inspiring.”</blockquote><figcaption><strong>Ashwini</strong><span>Previous vision board workshop</span></figcaption></figure>
-<figure><blockquote>“I already feel like a superwoman, empowered by AI.”</blockquote><figcaption><strong>Flora</strong><span>Previous vision board workshop</span></figcaption></figure>
-<figure><blockquote>“On Day 1, we made mood boards that helped me see my future goals more clearly and motivated me.”</blockquote><figcaption><strong>Workshop participant</strong><span>Earlier multi-day workshop</span></figcaption></figure>
-</div></div></div></section>
+</div></section>
+<section class="section testimonial-section" id="testimonials" aria-labelledby="testimonials-title"><div class="shell">
+<div class="heading centered"><p class="eyebrow">FROM OUR WORKSHOPS &amp; COMMUNITY</p><h2 id="testimonials-title">Their words.</h2><p class="section-intro">Vision boards. Journaling. In their own words.</p></div>
+<div class="testimonial-wall" aria-label="Participant messages and journaling reflections">
+<figure class="feedback-tile workshop-tile"><p class="feedback-kind">Workshop feedback</p><a class="feedback-screenshot" href="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/testimonial-ashwini.jpg" data-feedback data-caption="Ashwini’s feedback on an earlier vision board workshop" aria-label="Read Ashwini’s original message"><img src="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/testimonial-ashwini.jpg" alt="Ashwini’s feedback on an earlier vision board workshop." width="800" height="1110" loading="lazy"><span>Read full message <span aria-hidden="true">↗</span></span></a><figcaption><strong>Ashwini</strong><span>Vision board workshop</span><blockquote>“Your expertise and passion made the workshop engaging and inspiring.”</blockquote></figcaption></figure>
+<figure class="feedback-tile workshop-tile"><p class="feedback-kind">Workshop feedback</p><a class="feedback-screenshot" href="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/testimonial-focus.jpg" data-feedback data-caption="Feedback on focus and money perspectives from previous workshop participants" aria-label="Read Nitushree’s workshop feedback"><img src="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/testimonial-focus.jpg" alt="Feedback on focus and money perspectives from previous workshop participants. Phone numbers removed where present." width="780" height="1598" loading="lazy"><span>Read full message <span aria-hidden="true">↗</span></span></a><figcaption><strong>Nitushree + a workshop participant</strong><span>Vision board &amp; money sessions</span></figcaption></figure>
+<figure class="feedback-tile workshop-tile"><p class="feedback-kind">Workshop feedback</p><a class="feedback-screenshot" href="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/testimonial-flora.jpg" data-feedback data-caption="Flora’s feedback on an earlier vision board workshop" aria-label="Read Flora’s original message"><img src="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/testimonial-flora.jpg" alt="Flora’s feedback on an earlier vision board workshop." width="775" height="1080" loading="lazy"><span>Read full message <span aria-hidden="true">↗</span></span></a><figcaption><strong>Flora</strong><span>Vision board workshop</span><blockquote>“I already feel like a superwoman, empowered by AI.”</blockquote></figcaption></figure>
+<figure class="feedback-tile reflection-tile"><p class="feedback-kind">Journaling reflection</p><a class="feedback-screenshot" href="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/reflection-varsheni.jpg" data-feedback data-caption="Varsheni’s “Dear Money” journaling reflection" aria-label="Read Varsheni’s “Dear Money” journaling reflection"><img src="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/reflection-varsheni.jpg" alt="Varsheni’s “Dear Money” journaling reflection. Phone number removed." width="780" height="1500" loading="lazy"><span>Read full message <span aria-hidden="true">↗</span></span></a><figcaption><strong>Varsheni</strong><span>Journaling exercise · “Dear Money”</span></figcaption></figure>
+<figure class="feedback-tile workshop-tile"><p class="feedback-kind">Workshop feedback</p><a class="feedback-screenshot" href="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/testimonial-clarity.jpg" data-feedback data-caption="A participant’s account of an earlier multi-day workshop" aria-label="Read the original clarity feedback"><img src="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/testimonial-clarity.jpg" alt="A participant’s account of an earlier multi-day workshop." width="765" height="1598" loading="lazy"><span>Read full message <span aria-hidden="true">↗</span></span></a><figcaption><strong>Workshop participant</strong><span>Earlier multi-day workshop</span><blockquote>“On Day 1, we made mood boards that helped me see my future goals more clearly and motivated me.”</blockquote></figcaption></figure>
+<figure class="feedback-tile workshop-tile"><p class="feedback-kind">Workshop feedback</p><a class="feedback-screenshot" href="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/testimonial-deep-learning.jpg" data-feedback data-caption="A participant’s feedback on learning and mindful spending" aria-label="Read Workshop participant’s workshop feedback"><img src="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/testimonial-deep-learning.jpg" alt="A participant’s feedback on learning and mindful spending. Phone numbers removed where present." width="780" height="1615" loading="lazy"><span>Read full message <span aria-hidden="true">↗</span></span></a><figcaption><strong>Workshop participant</strong><span>Money session</span></figcaption></figure>
+<figure class="feedback-tile workshop-tile"><p class="feedback-kind">Workshop feedback</p><a class="feedback-screenshot" href="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/testimonial-dhvani.jpg" data-feedback data-caption="Dhvani’s feedback and personal money reflection" aria-label="Read Dhvani’s workshop feedback"><img src="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/testimonial-dhvani.jpg" alt="Dhvani’s feedback and personal money reflection. Phone numbers removed where present." width="780" height="1410" loading="lazy"><span>Read full message <span aria-hidden="true">↗</span></span></a><figcaption><strong>Dhvani</strong><span>Money session + personal reflection</span></figcaption></figure>
+<figure class="feedback-tile reflection-tile"><p class="feedback-kind">Journaling reflection</p><a class="feedback-screenshot" href="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/reflection-money.jpg" data-feedback data-caption="Workshop participant’s “Dear Money” journaling reflection" aria-label="Read Workshop participant’s “Dear Money” journaling reflection"><img src="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/reflection-money.jpg" alt="Workshop participant’s “Dear Money” journaling reflection. Phone number removed." width="775" height="1598" loading="lazy"><span>Read full message <span aria-hidden="true">↗</span></span></a><figcaption><strong>Workshop participant</strong><span>Journaling exercise · “Dear Money”</span></figcaption></figure>
+<figure class="feedback-tile workshop-tile"><p class="feedback-kind">Workshop feedback</p><a class="feedback-screenshot" href="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/testimonial-money-workshop.jpg" data-feedback data-caption="Messages shared by participants after an earlier money workshop" aria-label="Read previous money workshop feedback"><img src="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/testimonial-money-workshop.jpg" alt="Messages shared by participants after an earlier money workshop. Phone numbers removed where present." width="800" height="974" loading="lazy"><span>Read full message <span aria-hidden="true">↗</span></span></a><figcaption><strong>Workshop participants</strong><span>Money workshop</span></figcaption></figure>
+<figure class="feedback-tile community-tile"><p class="feedback-kind">Community feedback</p><a class="feedback-screenshot" href="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/community-morning.jpg" data-feedback data-caption="Feedback from an earlier community morning, a separate event from this vision board workshop" aria-label="Read feedback from our earlier community morning"><img src="https://teamsoulflow-sun.github.io/shakti/vision-to-action/assets/community-morning.jpg" alt="Feedback from an earlier community morning, a separate event from this vision board workshop. Phone numbers removed." width="800" height="1170" loading="lazy"><span>Read full message <span aria-hidden="true">↗</span></span></a><figcaption><strong>Community participants</strong><span>Earlier community morning</span></figcaption></figure>
+</div>
+<p class="feedback-note">Messages from earlier editions, including multi-day workshops. The “Dear Money” letters are personal journaling exercises; the community morning was a separate event. This workshop is one day, live online on Zoom.</p>
+<div class="feedback-cta"><a class="button large" href="#register" data-register>Book my seat · <span data-detail="price">₹111</span> <span aria-hidden="true">↗</span></a></div>
+</div></section>
 <section class="section journey-section" id="journey" aria-labelledby="journey-title"><div class="shell journey-layout">
 <div class="journey-copy"><h2 id="journey-title">Your day, from vision to action.</h2><p>Bring your notebook, your creativity and a little curiosity. We'll guide you through every step.</p><p class="journey-date" data-detail="date">Sunday, 27 December 2026</p><p class="journey-hours" data-detail="time">11 AM–4 PM IST</p><p class="journey-break" data-detail="break">(Lunch break: 1–2 PM)</p></div>
 <ol class="journey-track" aria-label="Workshop timetable">
@@ -94,4 +140,35 @@
 <footer><div class="shell">Vision to Action 2027 · Create with Sanchari &amp; Niranjan</div></footer>
 <div class="sticky-cta"><div><strong data-detail="price">₹111</strong><small data-detail="date">27 December</small></div><a class="button" href="#register" data-register>Book my seat <span aria-hidden="true">↗</span></a></div>
 <noscript><p>Enable JavaScript to use the satisfaction tracker and view current registration details.</p></noscript>
+
+<dialog class="feedback-dialog" id="feedback-dialog" aria-labelledby="feedback-dialog-caption">
+  <div class="feedback-dialog-bar"><p id="feedback-dialog-caption">Original participant message</p><button type="button" class="feedback-dialog-close" aria-label="Close message">✕</button></div>
+  <img id="feedback-dialog-image" alt="">
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById("feedback-dialog");
+  const photo = document.getElementById("feedback-dialog-image");
+  const caption = document.getElementById("feedback-dialog-caption");
+  const close = dialog.querySelector(".feedback-dialog-close");
+  let trigger;
+  if (typeof dialog.showModal !== "function") return;
+  document.querySelectorAll("[data-feedback]").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      trigger = link;
+      photo.src = link.href;
+      photo.alt = link.querySelector("img").alt;
+      caption.textContent = link.dataset.caption || "Original participant message";
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      close.focus();
+    });
+  });
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", () => { photo.removeAttribute("src"); trigger?.focus({preventScroll:true}); });
+})();
+</script>
 </body></html>
