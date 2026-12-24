@@ -42,6 +42,29 @@
 @media(max-width:360px){.testimonial-wall{columns:1}}
 @media(prefers-reduced-motion:reduce){.feedback-screenshot{transition:none}}
 </style>
+<style>
+/* Personalised board comparison */
+.comparison-section{background:#e9eddf;border-block:1px solid #c1cbb8;padding:70px 0}
+.comparison-heading{max-width:900px;margin-bottom:34px}
+.comparison-heading h2{font-size:clamp(2rem,3.8vw,3.4rem)}
+.comparison-choice{display:block;margin-top:11px;font-family:var(--hand);font-size:clamp(1.8rem,3.2vw,2.9rem);line-height:1.1;font-weight:700;color:var(--forest);letter-spacing:0}
+.comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.comparison-card{position:relative;min-width:0;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);padding:20px;border-radius:5px;box-shadow:3px 4px 0 #c4ccb8}
+.comparison-personal{background:var(--forest);color:var(--cream);border-color:var(--forest);box-shadow:3px 4px 0 #b7c4ad}
+.comparison-card-top{margin-bottom:16px}
+.comparison-card h3{font-size:clamp(1.3rem,2.2vw,1.85rem)}
+.comparison-card p{font-size:.87rem;margin-top:8px;line-height:1.5}
+.comparison-board{display:block;overflow:hidden;background:#fff9ed;text-decoration:none;border:1px solid var(--line);border-radius:4px;color:var(--forest);box-shadow:0 2px 5px #182a2014}
+.comparison-board img{width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#f3eee4}
+.comparison-board>span{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-top:1px solid var(--line);font-size:.73rem;font-weight:800;gap:8px}
+.comparison-board:hover{outline:2px solid var(--mustard);outline-offset:2px}
+.comparison-gallery{margin-top:27px}
+.comparison-gallery-title{text-align:center;margin:0 auto 14px;font-size:.84rem;font-weight:750}
+.comparison-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:880px;margin:auto}
+.comparison-gallery-grid .comparison-board img{aspect-ratio:16/10}
+.comparison-cta{display:flex;justify-content:center;margin-top:28px}
+@media(max-width:680px){.comparison-section{padding:48px 0}.comparison-heading{margin-bottom:27px}.comparison-grid{grid-template-columns:1fr;gap:17px}.comparison-card{padding:14px}.comparison-card-top{margin-bottom:12px}.comparison-card p{font-size:.81rem}.comparison-gallery-grid{gap:10px}.comparison-gallery-title{font-size:.76rem}.comparison-gallery-grid .comparison-board>span{font-size:.65rem;padding:7px}.comparison-cta .button{width:100%}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -63,6 +86,24 @@
 <div class="deadline"><p id="deadline-label">Registration details coming soon</p><div class="countdown" id="countdown" hidden aria-label="Time remaining until registration closes"><div><strong id="days">00</strong><small>Days</small></div><b>:</b><div><strong id="hours">00</strong><small>Hrs</small></div><b>:</b><div><strong id="minutes">00</strong><small>Min</small></div><b>:</b><div><strong id="seconds">00</strong><small>Sec</small></div></div></div>
 </div>
 <div class="hero-art"><figure class="hero-photo taped"><img src="assets/sanchari-teaching.jpg" alt="Sanchari leading a creative workshop" width="1067" height="1422" fetchpriority="high"><figcaption>Make it personal. Make it yours.</figcaption></figure><figure class="hero-board taped"><img src="assets/student-board-possibilities.jpg" alt="Personalised AI vision board made by an earlier participant" width="1170" height="883"><figcaption>From a previous workshop</figcaption></figure></div>
+</div></section>
+<section class="section comparison-section" id="comparison" aria-labelledby="comparison-title"><div class="shell">
+<div class="heading centered comparison-heading"><h2 id="comparison-title">Outdated sticker-based vision boards or <em>customised AI vision boards?</em> <span class="comparison-choice">Your choice.</span></h2></div>
+<div class="comparison-grid">
+<article class="comparison-card comparison-traditional">
+<div class="comparison-card-top"><h3>Sticker-based vision board</h3><p>Pictures, stickers and handwritten intentions.</p></div>
+<a class="comparison-board" href="assets/vision-comparison-handmade.webp" data-feedback data-caption="Handmade health vision board" aria-label="View handmade health vision board"><img src="assets/vision-comparison-handmade.webp" alt="Handmade health vision board in an open journal with printed pictures, handwritten goals and stickers" width="1280" height="906" loading="lazy"><span>View board <span aria-hidden="true">↗</span></span></a>
+</article>
+<article class="comparison-card comparison-personal">
+<div class="comparison-card-top"><h3>Customised AI vision board</h3><p>Your own photo, goals, habits and next steps.</p></div>
+<a class="comparison-board" href="assets/vision-comparison-ai-wellbeing.webp" data-feedback data-caption="Personalised AI health and wellbeing board" aria-label="View personalised ai health and wellbeing board"><img src="assets/vision-comparison-ai-wellbeing.webp" alt="Personalised AI health and wellbeing vision board with a participant's portrait, aspirations and action plan" width="1600" height="900" loading="lazy"><span>View board <span aria-hidden="true">↗</span></span></a>
+</article>
+</div>
+<div class="comparison-gallery">
+<p class="comparison-gallery-title">More personalised boards created in earlier workshops</p>
+<div class="comparison-gallery-grid"><a class="comparison-board" href="assets/vision-comparison-ai-dream.webp" data-feedback data-caption="Personalised D.R.E.A.M. vision board" aria-label="View personalised d.r.e.a.m. vision board"><img src="assets/vision-comparison-ai-dream.webp" alt="D.R.E.A.M. 2027 vision board with a participant's portrait and personal daily routines" width="1080" height="642" loading="lazy"><span>View board <span aria-hidden="true">↗</span></span></a><a class="comparison-board" href="assets/vision-comparison-ai-life.webp" data-feedback data-caption="Personalised creative life vision board" aria-label="View personalised creative life vision board"><img src="assets/vision-comparison-ai-life.webp" alt="Personalised 2027 vision board with a participant's portrait, creative goals and daily habits" width="1280" height="853" loading="lazy"><span>View board <span aria-hidden="true">↗</span></span></a></div>
+</div>
+<div class="comparison-cta"><a class="button large" href="#register" data-register>Create my vision board · <span data-detail="price">₹111</span> <span aria-hidden="true">↗</span></a></div>
 </div></section>
 <section class="section cream" id="create"><div class="shell">
 <div class="heading centered"><h2>Imagine seeing yourself <em>living your dream life.</em></h2><p>Not somebody else's dream life. Yours. Begin with a photograph of yourself, journal what matters and create a visual reminder of what you're working towards.</p></div>
